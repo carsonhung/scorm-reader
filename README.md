@@ -97,3 +97,7 @@ This example has not been run. `onResult` is called once per lesson, so a packag
 - Saves every 10 seconds as well as when the lesson asks. If the browser closes, very long progress text (over about 60 KB) changed in the last few seconds can be lost.
 - Keeps saves in order within one Node process. Several processes sharing one database are not supported.
 - Does not play Tin Can (xAPI), cmi5 or AICC packages.
+
+## License
+
+[MIT](LICENSE)

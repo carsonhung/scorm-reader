@@ -1,7 +1,6 @@
 {
   "name": "scorm-reader",
   "version": "0.1.0",
-  "private": true,
   "description": "Import, launch and track SCORM 1.2 and SCORM 2004 packages in an Express app.",
   "type": "module",
   "main": "./dist/src/index.js",
@@ -18,7 +17,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json && tsc -p src/player/tsconfig.json && node -e \"require('node:fs').copyFileSync('src/player/player.css','dist/player/player.css')\"",
     "test": "npm run build && node --test \"dist/test/*.test.js\"",
-    "demo": "npm run build && node dist/examples/demo.js"
+    "demo": "npm run build && node dist/examples/demo.js",
+    "prepack": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && npm run build"
   },
   "dependencies": {
     "@xmldom/xmldom": "^0.9.12",
@@ -35,5 +35,27 @@
   "peerDependencies": {
     "express": "^4.19.0 || ^5.0.0"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "author": "Carson Hung",
+  "files": [
+    "dist/src",
+    "dist/player"
+  ],
+  "keywords": [
+    "scorm",
+    "scorm-1.2",
+    "scorm-2004",
+    "scorm-player",
+    "lms",
+    "elearning",
+    "express"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/carsonhung/scorm-reader.git"
+  },
+  "homepage": "https://github.com/carsonhung/scorm-reader#readme",
+  "bugs": {
+    "url": "https://github.com/carsonhung/scorm-reader/issues"
+  }
 }

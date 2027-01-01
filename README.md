@@ -2,11 +2,11 @@
 
 Adds SCORM to an Express app: import a SCORM 1.2 or SCORM 2004 zip, open it for a student, and keep the score, status and progress.
 
-**Testing status:** checked with automated tests on Express 4 and 5, and in a Chromium browser with packages from `scorm-exporter` and packages made for the tests. It has not been tried with packages from tools such as Articulate Storyline or iSpring, with the official SCORM conformance tests, or in production.
+**Testing status:** checked with automated tests on Express 4 and 5, and in a Chromium browser with packages from `scorm-exporter` and packages made for the tests. It is an early version: it has not been tried with packages from tools such as Articulate Storyline or iSpring, with the official SCORM conformance tests, or in production.
 
 ## Try the demo
 
-You need Node 22.13 or later.
+You need Node 22.13 or later and a copy of the [source](https://github.com/carsonhung/scorm-reader).
 
 ```sh
 npm install
@@ -18,8 +18,7 @@ Open http://localhost:4200, choose a SCORM zip and open it as one of the two sam
 ## Add it to your app
 
 ```sh
-npm run build                       # in this folder
-npm install ../path/to/scorm-reader # in your app
+npm install scorm-reader express
 ```
 
 ```ts

@@ -1,0 +1,38 @@
+{
+  "name": "scorm-reader",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Import, launch and track SCORM 1.2 and SCORM 2004 packages in an Express app.",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p src/player/tsconfig.json && node -e \"require('node:fs').copyFileSync('src/player/player.css','dist/player/player.css')\"",
+    "test": "npm run build && node --test \"dist/test/*.test.js\"",
+    "demo": "npm run build && node dist/examples/demo.js"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.12",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "@types/yauzl": "^3.4.0",
+    "express": "^5.3.0",
+    "fflate": "^0.8.4",
+    "typescript": "^7.1.2"
+  },
+  "peerDependencies": {
+    "express": "^4.19.0 || ^5.0.0"
+  }
+}
